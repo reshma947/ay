@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ay Infra</title>
+    <link rel="stylesheet" href="./css/residential.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+     <style>
+      /* css for lets talk button */
+    .fixed-contact {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1055;
+      /* high z-index ensures it's above other content */
+    }
+
+    .dropdown-menu-form {
+      padding: 15px;
+      width: 280px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .dropdown-menu-form {
+        width: 90vw;
+        max-width: 95%;
+      }
+
+      .fixed-contact {
+        right: 10px;
+        bottom: 20px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid p-0 m-0 fixed-top">
+
+    <div class="red-strip p-0 m-0 d-flex">
+      <!-- <div class="ps-4 m-0">
+        <span id="modalSelectedCity" class="fw-semibold">Not Selected</span>
+      </div> -->
+
+      <div class="ms-auto">
+        <div class="d-flex">
+          <a href="#" class="pe-5 text-white text-decoration-none fw-semibold"><i
+              class="bi bi-telephone text-white pe-1 fw-semibold"></i>
+            +91 871 222 6311</a>
+          <a href="#" class="pe-5 text-white text-decoration-none fw-semibold"><i
+              class="bi bi-envelope text-white pe-1 fw-semibold"></i>
+            info@ayinfradevelopers.com</a>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <nav class="navbar navbar-expand-lg p-0 bg-white">
+      <div class="container-fluid p-0 m-0">
+    <a class="navbar-brand ps-lg-5 p-0 m-0" href="./index.html">
+          <img src="./images/ay-main-logo.png" width="200px" class="img-fluid" alt="Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse d-lg-flex justify-content-lg-around p-0 m-0" id="navbarSupportedContent">
+          <div class="bg-info"></div>
+          <ul class="navbar-nav m-0 p-0">
+            <li class="nav-item m-0 p-3">
+              <a class="nav-link fw-semibold" aria-current="page" href="./index.html">Home </a>
+            </li>
+          
+            <!-- <li class="nav-item p-3 ps-lg-4 nav-active">
+              <a class="nav-link fw-semibold" href="./services.html">Services</a>
+            </li> -->
+
+              <li class="nav-item dropdown ps-lg-4 p-3">
+              <a class="nav-link dropdown-toggle fw-semibold" href="#" id="servicesDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./residential.html">Residential
+                    Construction</a></li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./commercial.html">Commercial
+                    Construction</a></li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./services.html">Interior Design</a>
+                </li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./renovation.html">Renovation & Remodeling
+                  </a></li>
+
+              </ul>
+            </li>
+
+
+
+            <li class="nav-item p-3 ps-lg-4">
+              <a class="nav-link fw-semibold" href="./cost-estimator.html">Cost Estimator</a>
+            </li>
+
+              <li class="nav-item p-3 ms-lg-4">
+              <a class="nav-link fw-semibold" href="./about-us.html">About Us</a>
+            </li>
+
+                    <li class="nav-item p-3 ps-lg-4">
+              <a class="nav-link fw-semibold" href="./blog.html">Blog</a>
+            </li>
+
+            <!-- <li class="nav-item ps-lg-4">
+              <a class="nav-link fw-semibold" href="./contact.html"><button
+                  class="px-3 py-1 border-0 rounded-2 bg-red-color text-white ">Free Site Visit</button></a>
+            </li> -->
+
+          </ul>
+
+          <div class="p-0 m-0">
+              <a class="nav-link fw-semibold" href="./contact.html"><button
+                class="px-3 py-1 border-0 rounded-2 bg-red-color text-white fw-semibold">Book Free Site Visit</button>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </nav>
+  </div>
+
+
+
+
+
+   <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content text-white">
+      <!-- <h1>We are Global Manufacturing Leader</h1>
+      <p>
+        As a leading global manufacturing company, we pride ourselves in setting industry standards 
+        through our commitment to producing high-quality products and providing innovative solutions 
+        to cater to the diverse needs of our customers.
+      </p>
+      <a href="#contact" class="btn">Get in touch</a> -->
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="container services ms-0" style="width: max-content;">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="fw-bold text-danger">RENOVATION</h1>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<section class="py-5 m-0">
+  <div class="container p-0">
+    
+    <div class="row g-4 align-items-center m-0 p-0">
+      <div class="col-lg-6 order-2 order-lg-1 m-0 p-0">
+        <!-- <p class="text-small-heading mb-2">WHY US</p> -->
+        <h2 class="section-title mb-3">Renovation & Remodeling – <br>Make Your Space Feel Brand New</h2>
+        <p>At AY Infra, we help you transform your home or office into a space that feels fresh, stylish, and just right for you. Renovation is not just about changing walls or furniture — it’s about making your space more comfortable, functional, and beautiful.</p>
+        <p class="mb-4">
+          We start by listening to you carefully. What do you want to change? How do you want your space to feel? Every suggestion, every idea you share becomes part of our plan.
+        </p>
+      </div>
+      <div class="col-lg-6 order-1 order-lg-2 text-center m-0 p-0">
+        <img src="./images/renovation-1.png" alt="Worker Image" class="img-fluid">
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-center m-0 p-0">
+      <div class="col-lg-6 text-center m-0 p-0">
+        <img src="./images/renovation-2.png" alt="Worker Image" class="img-fluid">
+      </div>
+      <div class="col-lg-6 m-0 p-0">
+        <!-- <div class="d-flex align-items-center mb-2">
+          <span class="highlight-number me-3">25+</span>
+          <h4 class="fw-bold mb-0">Years of Industrial Experience</h4>
+        </div> -->
+        <p>
+          Our team works on every detail, from layouts and lighting to furniture placement and finishes. We make sure your space looks great and works well for your lifestyle or business. The focus is on creating a space you enjoy spending time in, one that feels modern, inviting, and completely yours.
+        </p>
+        <p class="fw-bold">What you get with our renovation services:</p>
+
+         <ul class="text-muted">
+    
+    <li><strong>Customized Design: </strong>Every change is planned around your preferences and needs.</li>
+    <li><strong>Better Use of Space: </strong>We make your rooms more functional and practical.</li>
+    <li><strong>Modern Look: </strong>Update interiors with fresh colors, styles, and layouts.</li>
+    <li><strong>Details That Matter: </strong>Small touches — lighting, textures, furniture placement — make a big difference.</li>
+    <li><strong>A New Feel: </strong>With AY Infra, renovation is about bringing life back to your space, making it look, feel, and work better than ever. When we’re done, your home or office will feel like a brand new place you love to spend time in.</li>
+    </ul>
+    <p>At AY Infra, we don’t just build houses — we create homes where families live happily, comfortably, and confidently.</p>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+  <!-- QUALITY SECTION -->
+  <section class="quality-section text-dark my-5">
+    <div class="quality-overlay"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 col-md-10 col-12 ms-auto">
+          <div class="quality-content shadow">
+            <!-- <h2 class="fw-bold mb-3">Quality of service that <br> no one can match</h2> -->
+            <p class="text-muted">
+              We offer professional renovation and remodeling services that breathe new life into your existing spaces. Whether it’s updating your home interiors, modernizing your office, or redesigning a commercial property, our team combines creativity, expertise, and precision to deliver outstanding results. We focus on enhancing functionality, aesthetics, and comfort while ensuring every detail aligns with your vision and budget. From structural changes to stylish makeovers, we handle every aspect with care and efficiency. With our commitment to quality craftsmanship and timely execution, we transform old or outdated spaces into modern, elegant, and inspiring environments that feel brand new.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- <section class="my-5 py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold pb-3 text-blue-color">Designs</h2>
+      <div class="row g-4 text-center">
+
+        <div class="col-12 col-lg-4">
+          <div class="card border-0 shadow-lg h-100">
+            
+            <div class="card-body">
+              <h5 class="card-title fw-bold pb-3">Comfortable</h5>
+              <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati voluptate blanditiis in, sequi quos odio ea enim iusto, ducimus.</p>
+            </div>
+            <img src="./images/sofa.png" class="" width="100%" alt="Image 1" style="max-height: 200px;">
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="card border-0 shadow-lg h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold pb-3">Great Quality</h5>
+              <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Error amet facere iste deserunt odit quo delectus perferendis quis.</p>
+            </div>
+            <img src="./images/table-1.png" class="" width="100%" alt="Image 2" style="max-height: 200px;">
+
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="card border-0 shadow-lg h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold pb-3">Premium</h5>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam nostrum sapiente aliquid tempora dolore omnis assumenda.</p>
+            </div>
+            <img src="./images/bed.png" class="" width="100%" alt="Image 3" style="max-height: 200px;">
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section> -->
+
+
+
+  <!-- ✅ Footer -->
+  <footer class="pt-5 bg-body-secondary position-relative overflow-hidden">
+    <div class="container">
+      <div class="row gy-4">
+
+        <!-- Logo & About -->
+        <div class="col-lg-3 col-md-6">
+            <a class="navbar-brandp-0 m-0" href="./index.html">
+          <img src="./images/ay-main-logo.png" width="200px" class="img-fluid" alt="Logo" data-aos="zoom-in-right" data-aos-duration="1000">
+        </a>
+          <div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.4371457619586!2d78.41863677382794!3d17.342685604094005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9735c7db0de5%3A0xb616e0dac58b3a20!2sAY%20INFRA%20BUILDERS%20AND%20DEVELOPERS%20-%20construction%20%2C%20real%20estate%20%2C%20interior%20design!5e0!3m2!1sen!2sin!4v1755769734994!5m2!1sen!2sin"
+              width="220" height="150" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-2 col-md-6">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./cost-estimator.html">Cost Estimator</a></li>
+            <li><a href="./about-us.html">About Us</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-3 col-md-6">
+          <h5>Contact Info</h5>
+          <p class="mb-1"><i class="fa fa-phone me-2 text-red-color"></i> +91 871 222 6311</p>
+          <p class="mb-1"><i class="fa fa-envelope me-2 text-red-color"></i> info@ayinfradevelopers.com</p>
+          <h5 class="mt-3">Office Address</h5>
+          <div class="d-flex">
+            <i class="fa fa-map-marker-alt me-2 text-red-color"></i>
+            <p>Pillar No-235, Inner Ring Rd, opposite Fish Building,<br>
+              Rajendra nagar, Hyderabad,<br>
+              Telangana, 500052</p>
+          </div>
+
+          <!-- <div class="social-icons mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div> -->
+        </div>
+
+        <!-- Subscribe & Image with Floating Icons -->
+        <div class="col-lg-3 col-md-6 position-relative">
+          <!-- <a href="./about-us.html" class="text-black">
+            <h5 class="ps-4">Join Our Team</h5>
+          </a> -->
+          <!-- <form class="d-flex subscribe-box mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <button type="submit" class="btn"><i class="fa fa-paper-plane"></i></button>
+          </form> -->
+
+          <div class="footer-man-wrapper position-relative">
+            <img src="./images/footer-man-img.png" class="w-100 p-0 m-0" data-aos="zoom-in-left"
+              data-aos-duration="1000">
+
+            <!-- ✅ Floating Social Icons -->
+            <div class="footer-floating-icon icon-fb bg-black text-white">
+              <a><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-tw bg-black text-white">
+              <a><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-li bg-black text-white">
+              <a><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-ig bg-black text-white">
+              <a><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom mt-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+          <a href="#" class="me-3 text-decoration-none text-white">Privacy Policy</a>
+          <a href="#" class="me-3 text-decoration-none text-white">Terms</a>
+          <a href="#" class="text-decoration-none text-white">Support</a>
+        </div>
+        <p class="mb-0 mt-2 mt-md-0 text-white">© 2025 AY INFRA | All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+      <!-- Fixed "Let's Talk" Button + Dropdown -->
+  <div class="fixed-contact dropdown">
+    <button class=" px-2 py-1 text-white border-0 rounded-5" type="button" data-bs-toggle="dropdown"
+      aria-expanded="false" style="background-color: #54cf62;">
+      <i class="fa-brands fa-whatsapp fs-1"></i>
+    </button>
+    <!-- <img src="./images/comment-img.png" height="50%" width="30%"> -->
+
+    <div class="dropdown-menu dropdown-menu-end dropdown-menu-form"
+      style="max-width: 250px; border: 5px solid black; border-radius: 25px;background-color: white;z-index: 999999; ">
+      <div>
+        <form>
+
+          <div style="width: 60px; height: 15px; background-color: black; margin: 5px auto; border-radius:10px">
+          </div>
+
+          <div style="padding: 10px;">
+
+            <div class="mb-2">
+              <label for="name" class="form-label mb-1">Name</label>
+              <input type="text" class="form-control form-control-sm" id="name" placeholder="John Doe">
+            </div>
+
+            <div class="mb-2">
+              <label for="email" class="form-label mb-1">Email</label>
+              <input type="email" class="form-control form-control-sm" id="email" placeholder="john@example.com">
+            </div>
+
+            <div class="mb-2">
+              <label for="phone" class="form-label mb-1">Phone</label>
+              <input type="tel" class="form-control form-control-sm" id="phone" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="mb-3">
+              <label for="query" class="form-label mb-1">Query</label>
+              <textarea class="form-control form-control-sm" id="query" rows="2" placeholder="Your message"></textarea>
+            </div>
+
+            <button type="submit" class="py-2 border-0 rounded-2 bg-red-color text-white btn-sm w-100">Send</button>
+
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+    <script>
+    AOS.init();
+  </script>
+</body>
+
+</html>

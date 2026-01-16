@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ay Infra</title>
+  <link rel="stylesheet" href="./css/index.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Bootstrap 5.3.3 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+  <style>
+    /* css for lets talk button */
+    .fixed-contact {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1055;
+    }
+
+    .dropdown-menu-form {
+      padding: 15px;
+      width: 280px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .dropdown-menu-form {
+        width: 90vw;
+        max-width: 95%;
+      }
+
+      .fixed-contact {
+        right: 10px;
+        bottom: 20px;
+      }
+    }
+
+    /* ---------------------------- */
+
+    /* How It Works css Circle Steps Strip */
+    .steps-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      position: relative;
+      gap: 0;
+    }
+
+    .step-circle {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .step-circle span {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .step-circle p {
+      font-size: 13px;
+      color: #333;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .step-circle.active span {
+      background-color: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .step-circle:hover span {
+      border-color: #000;
+    }
+
+    /* Dotted line between circles */
+    .step-line {
+      flex: 0 0 145px;
+      align-self: center;
+      border-top: 2px dotted #999;
+    }
+
+    /* Content sections */
+    .clip-content {
+      display: none;
+    }
+
+    .clip-content.active {
+      display: flex;
+    }
+
+    .clip-content img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Hide scrollbar */
+    .steps-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .steps-strip {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* === RESPONSIVENESS === */
+    @media (max-width: 992px) {
+      .step-line {
+        flex: 0 0 90px;
+      }
+
+      .step-circle span {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+      .d-flex.justify-content-around p {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .steps-strip {
+        justify-content: flex-start;
+        padding: 0 10px;
+      }
+
+      .step-line {
+        flex: 0 0 60px;
+      }
+
+      .step-circle span {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+      }
+
+      .d-flex.justify-content-around {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center !important;
+        text-align: center;
+      }
+
+      .d-flex.justify-content-around p {
+        font-size: 12px;
+        width: 45%;
+        margin-bottom: 0.3rem;
+      }
+
+      .clip-content.active {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .clip-content img {
+        width: 80%;
+        margin: 0 auto 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .step-line {
+        flex: 0 0 32px;
+      }
+
+      .step-circle span {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+
+      .d-flex.justify-content-around p {
+        font-size: 11px;
+        width: 100%;
+      }
+
+      .clip-content img {
+        width: 90%;
+      }
+    }
+
+    /* ------------------------ */
+
+     .banner-img-box {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* Ensure full image visible without crop */
+    .hero-slide-img {
+      width: 100%;
+      height: auto;
+      object-fit: contain; /* No cropping */
+    }
+
+    /* Floating Icons */
+    .floating-icon {
+      position: absolute;
+      background-color: #fff;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      animation: floatUpDown 3s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    .floating-icon i {
+      font-size: 1.2rem;
+    }
+
+    @keyframes floatUpDown {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .icon-1 { top: 30%; right: 35%; }
+    .icon-2 { top: 20%; right: 10%; }
+    .icon-3 { top: 60%; right: 40%; }
+    .icon-5 { bottom: 17.5%; right: 7%; }
+
+    .form-box {
+      background-color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      /* margin-top: 30px; */
+    }
+
+    /* Responsive */
+    @media (max-width: 991.98px) {
+      .floating-icon {
+        display: none;
+      }
+
+      .banner-img-box {
+        height: auto;
+      }
+    }
+
+    .text-red-color { color: red; }
+    .bg-red-color { background-color: red; }
+    /* .text-gradient-color {
+      background: linear-gradient(45deg, #cf0012, #ff5661);
+      -webkit-background-clip: text;
+      color: transparent;
+    } */
+  </style>
+</head>
+
+<body>
+  <!-- --------------------------------------------------------------------- -->
+
+  <div class="container-fluid p-0 m-0 fixed-top">
+
+    <div class="red-strip p-0 m-0 d-flex">
+
+      <div class="ms-auto">
+        <div class="d-flex">
+          <a href="#" class="pe-5 text-white text-decoration-none fw-semibold"><i
+              class="bi bi-telephone text-white pe-1 fw-semibold"></i>
+            +91 871 222 6311</a>
+          <a href="#" class="pe-5 text-white text-decoration-none fw-semibold"><i
+              class="bi bi-envelope text-white pe-1 fw-semibold"></i>
+            info@ayinfradevelopers.com</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg p-0 bg-white">
+      <div class="container-fluid p-0 m-0">
+        <a class="navbar-brand ps-lg-5 p-0 m-0" href="./index.html">
+          <img src="./images/ay-main-logo.png" width="200px" class="img-fluid" alt="Logo">
+        </a>
+
+        <!-- 🟡 City Dropdown in Navbar -->
+        <div class="dropdown city-dropdown ms-lg-3">
+          <button class="btn dropdown-toggle" type="button" id="navbarCityDropdown" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <span id="navbarSelectedCity">Not Selected</span>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="navbarCityDropdown">
+            <li><a class="dropdown-item" href="#" onclick="selectNavbarCity('Hyderabad')">Hyderabad</a></li>
+            <li><a class="dropdown-item" href="#" onclick="selectNavbarCity('Bangalore')">Bangalore</a></li>
+            <li><a class="dropdown-item" href="#" onclick="selectNavbarCity('Andhra Pradesh')">Andhra Pradesh</a></li>
+          </ul>
+        </div>
+
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse d-lg-flex justify-content-lg-around p-0 m-0" id="navbarSupportedContent">
+          <div class="bg-info"></div>
+
+          <ul class="navbar-nav m-0 p-0">
+
+            <li class="nav-item m-0 p-3 nav-active">
+              <a class="nav-link fw-semibold" aria-current="page" href="./index.html">Home </a>
+            </li>
+
+            <li class="nav-item dropdown ps-lg-4 p-3">
+              <a class="nav-link dropdown-toggle fw-semibold" href="#" id="servicesDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Services
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./residential.html">Residential
+                    Construction</a></li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./commercial.html">Commercial
+                    Construction</a></li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./services.html">Interior Design</a>
+                </li>
+                <li><a class="dropdown-item" id="servicesDropdown-menu" href="./renovation.html">Renovation & Remodeling
+                  </a></li>
+
+              </ul>
+            </li>
+            <!-- <li class="nav-item p-3 ps-lg-4">
+              <a class="nav-link fw-semibold" href="./cost-estimator.html">Cost Estimator</a>
+            </li> -->
+
+            <li class="nav-item p-3 ms-lg-4">
+              <a class="nav-link fw-semibold" href="./about-us.html">About Us</a>
+            </li>
+
+            <li class="nav-item p-3 ps-lg-4">
+              <a class="nav-link fw-semibold" href="./blog.html">Blog</a>
+            </li>
+          </ul>
+
+          <div class="p-0 m-0">
+            <a class="nav-link fw-semibold" href="./contact.html"><button
+                class="px-3 py-1 border-0 rounded-2 bg-red-color text-white fw-semibold">Book Free Site Visit</button>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ✅ City Selection Modal -->
+  <div class="modal fade" id="cityModal" tabindex="-1" aria-labelledby="cityModalLabel" aria-hidden="true"
+    data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content p-4">
+        <div class="row g-3">
+
+          <div class="col-lg-6 d-flex flex-column justify-content-center align-items-center text-center p-3">
+            <h4 class="fw-bold">Select a City</h4>
+            <p>WE BUILD YOUR 'DREAM HOME'<br>
+              India's <b>NO.1 TECH</b> Powered Construction Company</p>
+          </div>
+
+          <div class="col-lg-6 d-flex flex-column justify-content-center">
+            <div class="city-card mb-2" onclick="selectModalCity('Hyderabad')">
+              <img src="./images/charminar.png" alt="Hyderabad">
+              <h6 class="fw-bold">Hyderabad</h6>
+            </div>
+            <div class="city-card mb-2" onclick="selectModalCity('Bangalore')">
+              <img src="./images/bangalore.png" alt="Bangalore">
+              <h6 class="fw-bold">Bangalore</h6>
+            </div>
+            <div class="city-card" onclick="selectModalCity('Andhra Pradesh')">
+              <img src="./images/buddha.png" alt="Andhra Pradesh">
+              <h6 class="fw-bold">Andhra Pradesh</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Show modal on page load
+    document.addEventListener("DOMContentLoaded", function () {
+      const cityModal = new bootstrap.Modal(document.getElementById('cityModal'));
+      cityModal.show();
+    });
+
+    // Select city from modal
+    function selectModalCity(city) {
+      document.getElementById("navbarSelectedCity").innerText = city;
+      const cityModal = bootstrap.Modal.getInstance(document.getElementById('cityModal'));
+      cityModal.hide();
+    }
+
+    // Select city from navbar dropdown
+    function selectNavbarCity(city) {
+      document.getElementById("navbarSelectedCity").innerText = city;
+    }
+  </script>
+
+  <!-- ---------------------------------------------------------------------------- -->
+
+  <div class="container-fluid position-relative hero-section pt-5 mt-5 mx-0 px-0">
+
+    <!-- Floating Icons -->
+    <div class="floating-icon icon-1"><i class="bi bi-hammer text-red-color"></i></div>
+    <div class="floating-icon icon-2"><i class="bi bi-house-door-fill text-red-color"></i></div>
+    <div class="floating-icon icon-3"><i class="bi bi-star-fill text-red-color"></i></div>
+    <div class="floating-icon icon-5"><i class="bi bi-gear-fill text-red-color"></i></div>
+
+ <div class="position-absolute top-0 start-0 w-100 h-100 bg-img z-n1"></div>
+
+    <div class="container-fluid m-0 p-0">
+      <div class="row g-0 d-flex justify-content-around align-items-end">
+
+        <!-- LEFT SIDE CONTENT -->
+        <div class="col-lg-5 d-flex flex-column justify-content-center px-4">
+          <h1 class="fw-bold text-black pt-4">
+            A <span class="text-gradient-color">HOME</span>
+            THAT MATCHES <br>YOUR <span class="text-red-color">DREAMS</span><br> CRAFTED WITH CARE
+          </h1>
+          <h6 class="fw-semibold text-black pt-1">
+            From your family home to your office or luxury interiors – we deliver turnkey solutions with clarity,
+            trust, and unmatched professionalism.
+          </h6>
+          <button class="fw-semibold px-4 py-2 mt-2 bg-red-color text-white border-0 rounded-2"
+          data-aos="fade-right" data-aos-offset="100">
+            Prices are starting from Rs.1799/per sft
+          </button>
+
+          <div class="form-box mb-4 mt-4">
+            <form>
+              <div class="d-flex justify-content-between">
+                <input type="text" class="form-control me-3" placeholder="Your Name" required>
+                <input type="email" class="form-control" placeholder="Your Email" required>
+              </div>
+              <div class="d-flex justify-content-between">
+                <input type="text" class="form-control me-3" placeholder="Phone Number" required>
+                <textarea class="form-control" rows="1" placeholder="Your Message"></textarea>
+              </div>
+              <div class="text-center">
+                <button type="submit" class="bg-red-color text-white rounded-2 border-0">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE SWIPER (fixed ✔ full image visible now) -->
+        <div class="col-lg-4 position-relative d-none d-lg-flex banner-img-box p-0 m-0">
+          <div class="swiper heroBannerSwiper w-100">
+            <div class="swiper-wrapper bg-white">
+
+              <div class="swiper-slide text-center">
+                <img src="./images/banner-test-2.png" class="hero-slide-img">
+              </div>
+              <div class="swiper-slide text-center">
+                <img src="./images/banner-test.png" class="hero-slide-img">
+              </div>
+              <div class="swiper-slide text-center">
+                <img src="./images/banner-test-2.png" class="hero-slide-img">
+              </div>
+              <div class="swiper-slide text-center">
+                <img src="./images/banner-test.png" class="hero-slide-img">
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile image unchanged -->
+        <div class="col-12 d-block d-lg-none px-3 mt-4">
+          <img src="https://via.placeholder.com/600x700?text=Mobile+Image" class="img-fluid w-100 rounded" />
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+    <script>
+    var heroBannerSwiper = new Swiper(".heroBannerSwiper", {
+      loop: true,
+      autoplay: { delay: 1800, disableOnInteraction: false },
+      speed: 700,
+      effect: "slide",
+    });
+  </script>
+
+  <!-- ------------------------------------------------------------------------------------- -->
+
+  <section class="bg-body-tertiary pb-3">
+    <div class="container py-5">
+      <div class="mb-5">
+        <h2 class="fw-bold" data-aos="fade-right">OUR <span>SERVICES</span></h2>
+        <p class="text-muted pb-5">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor</p>
+      </div>
+      <div class="row justify-content-center g-4">
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+          <div class="service-card">
+            <div class="service-inner">
+              <div class="boxy">
+                <img src="./images/Residentianl-construction.png" alt="RESIDENTIAL CONSTRUCTION">
+              </div>
+              <div class="text-content">
+                <div class="service-text">RESIDENTIAL CONSTRUCTION</div>
+                <p>Dream Homes Tailored for Every Family</p>
+
+              </div>
+              <div>
+                <a href="#" class="read-more-btn text-decoration-none p-2">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+          <div class="service-card">
+            <div class="service-inner">
+              <div class="boxy">
+                <img src="./images/Commercial-construction.jpg" alt="COMMERCIAL CONSTRUCTION">
+              </div>
+              <div class="text-content">
+                <div class="service-text inter-tight">COMMERCIAL CONSTRUCTION</div>
+                <p>Build Spaces That Drive Success</p>
+              </div>
+              <div>
+                <a href="#" class="read-more-btn text-decoration-none p-2">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+          <div class="service-card">
+            <div class="service-inner">
+              <div class="boxy">
+                <img src="./images/Interior-design.jpg" alt="INTERIOR">
+              </div>
+              <div class="text-content">
+                <div class="service-text inter-tight">INTERIOR <br> DESIGN</div>
+                <p>Spaces That Inspire & Reflect Your Lifestyle</p>
+              </div>
+              <div>
+                <a href="#" class="read-more-btn text-decoration-none p-2">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+          <div class="service-card">
+            <div class="service-inner">
+              <div class="boxy">
+                <img src="./images/Renovation-remoduling.jpg" alt="RENOVATION REMODELLING">
+              </div>
+              <div class="text-content">
+                <div class="service-text inter-tight">RENOVATION REMODELLING</div>
+                <p>Upgrade Your Space for Today’s Needs</p>
+              </div>
+              <div>
+                <a href="#" class="read-more-btn text-decoration-none p-2">Read more →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------------------------------------- -->
+
+  <section class="ay-section position-relative overflow-hidden py-5 mt-3">
+    <div class="container-fluid">
+      <div class="row">
+
+        <div
+          class="col-lg-3 col-md-12 mb-lg-0 d-flex justify-content-lg-start align-items-start justify-content-start p-0 m-0">
+          <img src="./images/a-img.png" data-aos="fade-right" data-aos-offset="400" data-aos-easing="ease-in-sine"
+            alt="Top Left" class="img-fluid a-image">
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <h2 class="text-center mb-4 fw-bold">Why AY INFRA</h2>
+          <div class="row g-3 pb-3">
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-12.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">100% Risk-Free Transactions</h6>
+                <!-- <p class="mb-0 small">No upfront costs, no pressure. You pay only when the job is done right — giving you complete control over your investment.</p> -->
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-10.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Safe Milestone Based Payments</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-1.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Quality You <br>Can Trust</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-2.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Branded Materials, Premium Results</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-3.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">On-Time <br>Delievery</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-4.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Zero Cost Overruns – What We Quote, We Deliver</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-5.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Reliable & Experienced Team</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-6.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Track Progress Anytime, Anywhere Digitally</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-7.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Dedicated Customer Support</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-11.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Customized Pricing Packages</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-8.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Permission & Approval Support</h6>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="ay-box h-100">
+                <div class="ay-img-box mb-2">
+                  <img src="./images/ay-img-sec-img-9.png" alt="">
+                </div>
+                <h6 class="fw-semibold mb-1">Loan <br>Assistance</h6>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-12 d-flex justify-content-end align-items-end">
+          <img src="./images/y-img.png" data-aos="fade-left" data-aos-offset="400" data-aos-easing="ease-in-sine"
+            alt="Bottom Right" class="img-fluid y-image">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------------------------------------------------- -->
+
+  <!-- <section class="py-5">
+    <section class="pricing-header" data-aos="fade-up">
+      <div class="bg-text-outline">FLEXIBLE</div>
+      <h2 class="main-title">PRICING PLAN</h2>
+    </section>
+    <div class="container py-4">
+      <div class="row justify-content-center g-4">
+
+        <div class="col-md-6 col-lg-3 pt-4">
+          <div class="pricing-card">
+            <div class="plan-title basic-color">Basic</div>
+            <div class="plan-price basic-color">
+              <span class="text-red-color">999</span><span class="price-decimal text-red-color">.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 px-1 pb-1 pt-0 bg-red-color" style="border-top-left-radius: 0; border-top-right-radius: 2rem;
+                   border-bottom-left-radius: 2rem; border-bottom-right-radius: 0; transform: scale(1.03);">
+          <h5 class="text-center m-0 p-0 text-white">Most Popular</h5>
+          <div class="pricing-card">
+            <div class="plan-title premium-color">Premium</div>
+            <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+            <div class="plan-price premium-color">
+              <span class="text-red-color">2499</span><span class="price-decimal text-red-color">.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 pt-4">
+          <div class="pricing-card">
+            <div class="plan-title premium-color">Profesional</div>
+            <div class="plan-price premium-color">
+              <span class="text-red-color">1499</span><span class="price-decimal text-red-color">.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 pt-4">
+          <div class="pricing-card">
+            <div class="plan-title premium-color">Royale</div>
+            <div class="plan-price premium-color">
+              <span class="text-red-color">1579</span><span class="price-decimal text-red-color">.99</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </section> -->
+
+  <!-- -------------------------------------------------------------------------------------------- -->
+
+  <!-- <div class="container py-5">
+    <h2 class="fw-bold text-center mb-4">PACKAGE TABLE</h2>
+    <div class="row g-0" style="box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);">
+
+      <div class="col-md-2 bg-white shadow-sm">
+        <div class="feature-list list-group">
+          <div class="feature-item"></div>
+          <div class="feature-item"></div>
+          <div class="feature-item active" data-feature="design">Design & Drawings</div>
+          <div class="feature-item" data-feature="structure">Structure</div>
+          <div class="feature-item" data-feature="kitchen">Kitchen</div>
+          <div class="feature-item" data-feature="bathroom">Bathroom</div>
+          <div class="feature-item" data-feature="doors">Doors and Windows</div>
+          <div class="feature-item" data-feature="painting">Painting</div>
+          <div class="feature-item" data-feature="electrical">Electrical</div>
+          <div class="feature-item" data-feature="flooring">Flooring</div>
+          <div class="feature-item" data-feature="inclusive">Other Inclusive</div>
+          <div class="feature-item" data-feature="home">Home Automation</div>
+          <div class="feature-item" data-feature="sustainability">Sustainability</div>
+          <div class="feature-item" data-feature="exclusive">Other Exclusive or Additional Charges</div>
+
+        </div>
+      </div>
+
+      <div class="col-md-10 bg-white shadow-sm">
+        <div class="table-responsive p-2">
+          <table class="pricing-table w-100">
+            <thead>
+              <tr>
+                <th class="text-white" style="background-color: #000;">Particulars</th>
+                <th class="text-white" style="background-color: #000;">Basic</th>
+                <th class="text-white" style="background-color: #000;">Premium</th>
+                <th class="text-white" style="background-color: #000;">Professional</th>
+                <th class="text-white" style="background-color: #000;">Royale</th>
+              </tr>
+            </thead>
+            <tbody id="pricingBody">
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="./cost-estimator.html"><button class="px-3 py-2 border-0 bg-red-color text-white rounded-3 fw-semibold">
+          Customize Package
+        </button></a>
+    </div>
+  </div>
+
+  <script>
+    const pricingData = {
+      design: [
+        ['2D Floor Plan', '✓', '✓', '✓', '✓'],
+        ['Structural Designing', '✓', '✓', '✓', '✓'],
+        ['Basic Elevation Design', '✓', '✓', '✓', '✓'],
+        ['Vaastu Consultation', 'X', '✓', '✓', '✓'],
+        ['3D Elevation', 'X', '✓', '✓', '✓'],
+        ['Electrical Drawing', 'X', 'X', '✓', '✓'],
+        ['Plumbing Drawing', 'X', 'X', '✓', '✓'],
+        ['Furniture Plan', 'X', 'X', '✓', '✓'],
+        ['360” Walkthrough', 'X', 'X', 'X', '✓']
+      ],
+      structure: [
+        ['Cement', 'Priya Cement Or Nagarjuna Cement', 'Bharati Or Birla A-1', 'Ultra Tech Or Ramco Super Crete', 'Ultra Tech'],
+        ['Steel', 'Tirupati (Fe 550 D) Or Sugna (Fe 550 D) OrVinayak (Fe 550 D)', 'Sree Steel (Fe 550 D) Or Jai Raj Steel (Fe 550 D)', 'Tata Steel (Fe 550 D) Or Vizag Steel (Fe 550 D)', 'Tata Steel (Fe 550 D) Or Vizag Steel (Fe 550 D)'],
+        ['Aggregrates', '20 MM & 40 MM', '20 MM & 40 MM', '20 MM & 40 MM', '20 MM & 40 MM'],
+        ['Brick Work', 'AAC Blocks 9 Inch for Exterior Wall 4 Inch for Interior River Sand - BrickWork River Sand - Plastering', 'Red Brick as per Customer Choice 9 Inch for Exterior River Sand - BrickWork River Sand - Plastering', 'Red Brick (Karimnagar) as per Customer Choice 9 Inch for Exterior River Sand - BrickWork River Sand - Plastering', 'Red Brick (Karimnagar) as per Customer Choice 9 Inch for Exterior River Sand - BrickWork River Sand - Plastering'],
+        ['RCC Design Mix', 'As per Structural Engineer Recommendations', 'As per Structural Engineer Recommendations', 'As per Structural Engineer Recommendations', 'As per Structural Engineer Recommendations'],
+        ['Water Proofing', 'Dr Fixit / Fosroc', 'Dr Fixit / Fosroc', 'Dr Fixit / Fosroc', 'Dr Fixit / Fosroc'],
+        ['Elevation', 'Included, upto Specific Limit', 'Included, upto Specific Limit', 'Included, upto Specific Limit', 'Included, upto Specific Limit'],
+        ['Ceiling height', '10 Feet', '10 Feet', '10 Feet', '11 Feet']
+      ],
+      kitchen: [
+        ['Ceramic Wall Tiles', '2 Feet above Kitchen Slab - Costing up to Rs.35/Sqft', '2 Feet above Kitchen Slab - Costing up to Rs.50/Sqft', '2 Feet above Kitchen Slab - Costing up to Rs.70/Sqft', '3 Feet above Kitchen Slab - Costing up to Rs.90/Sqft'],
+        ['Main Sink Faucet', 'Up to Rs. 1500/- with ISI Mark', 'Up to Rs. 2000/- with Parrywareor Hindware Marked', 'Up to Rs. 3000/- with Parrywareor Hindware Marked', 'Up to Rs. 4000/-with Jaquar Marked'],
+        ['Kitchen Sink', 'Stainless Steel up to ₹3500/-', 'Stainless Steel up to ₹5500/-', 'Stainless Steel up to ₹7500/- (Furtura Or Nirali Or Carysil)', 'Stainless Steel up to Rs.8000/- (Furtura Or Nirali Or Carysil)'],
+        ['Kitchen Granite Slab', '20 MM thick up to Rs.100/sqft (Up to 30 Sq Feet)', '20 MM thick up to Rs.120/sqft (Up to 40 Sq Feet)', '20 MM thick up to Rs.180/sqft (Up to 50 Sq Feet)', '20 MM thick up to Rs.180/sqft (Up to 50 Sq Feet)']
+      ],
+      bathroom: [
+        ['Ceramic Wall Tiles', '7 Feet height up to Rs.35/sqft', '7 Feet height up to Rs.50/sqft', '7 Feet height up to Rs.70 sqft', '9 Feet height up to Rs.90/sqft'],
+        ['Sanitary Ware Bathroom Accessories', 'Up to Rs.17,500/- for each Washroom. Commode, Health Faucet, Wash Basin with Accessories, 2 in 1 Wall Mixer, Overhead Shower', 'Up to Rs.22,500/- for each washroom. Commode, Health Faucet, Wash Basin with Accessories ,2 in 1 Wall Mixer, Overhead Shower', 'Up to Rs.37,500/- for each washroom. Commode, Health Faucet, Wash Basin with Accessories, 2 in 1 Wall Mixer, Overhead Shower', ' Up to Rs.50000/- for each washroom. Commode, Health Faucet, Wash Basin with Accessories, Diverter ,shower cubical, Mirror & Soap Dish, Towel Rail'],
+        ['Brand', 'Hindware or Parryware', 'Cera Or Parryware or Hindware', 'Jaguar', 'Jaguar/kohler'],
+        ['CPVC Pipes', 'Sudhakar', 'Ashirwad', 'Astral Or Supreme', 'Astral Or Supreme'],
+        ['Bathroom Doors', 'Water Proof Flush Doors up to Rs.5000/- including, Frame & Door', 'Water Proof Flush Doors up to Rs.7000/- including Frame & Door', 'Water Proof Flush Doors up to Rs.9000/- including Frame & Door', 'Water Proof Flush Doors up to Rs.15000/- including Frame & Door',]
+      ],
+      doors: [
+        ['Main Door', 'African Teak Frame of dimension 7’x3’6”,38mm thickness Flushdoor worth Rs.20000/- with fixtures', 'African Teak Frame of dimension 7’x3’6”,38mm thickness worth Rs.25000/- with fixtures', 'African Teak Frame of dimension 7’x3’6”,38mm thickness worth Rs.30000/- with fixtures', 'IndianTeak Frame of dimension 7’x4’,38mm thickness worth Rs.65000/- with fixtures'],
+        ['Internal Door', 'Flush Door with Laminates along with Sal Wood frame of 4inch by 3inch Worth Rs.7000/- with fixtures.', 'Flush Door with Laminates along with Sal Wood frame of 4inch by 3inch Worth Rs.9000/- with fixtures.', 'Flush Door with Laminates along with Sal Wood frame of 5inch by 4inch Worth Rs.11000/- with fixtures.', 'Veneer Flush Door with Laminates along with Sal Wood frame of 5inch by 4inch Worth Rs.25000/- with fixtures.'],
+        ['Pooja Room Door', 'NIL', 'African Teak Doors with African Teak Frame of 4 Inch by 3 Inch Worth Rs.12000/- withfixtures.', 'Indian Teak Doors with Indian Teak Frame of 4 Inch by 3 Inch Worth Rs.15,000/- with fixtures.', 'Indian Teak Doors with Indian Teak Frame of 4 Inch by 3 Inch Worth Rs.25,000/- with fixtures.'],
+        ['Windows', 'UPVC 2 Track up to Rs.30/Sqft', 'UPVC 3 Track up to Rs.400/Sqft (Glass& Mesh)', 'UPVC 3 Track up to Rs.500/Sqft (Glass, Grills & Mesh)', 'UPVC 3 Track up to Rs.600/Sqft (Glass, Grills & Mesh)'],
+        ['Bathroom Doors', 'Standard Flush Doors – Stylish, Strong & Elegant', 'Standard Flush Doors – Stylish, Strong & Elegant', 'Standard Flush Doors – Stylish, Strong & Elegant', 'Standard Flush Doors – Stylish, Strong & Elegant']
+      ],
+      painting: [
+        ['Interior', 'JK Wall Putty with tractor Emulsion', 'Birla Putty with Asian Premium Emulsion', 'Birla Putty with Asian Royal Emulsion', 'Birla Putty with Asian Royal Emulsion'],
+        ['Exterior', 'Asian Premier with Ace Emulsion', 'Asian Premier with weather Proof Paint', 'Apex Ultima Weather Proof Paint', 'Asian Apex advanced dust proof']
+      ],
+      electrical: [
+        ['Switches & Sockets', 'Finecab or Polycab', 'Finolex or Polycab', 'Havells', 'Havells'],
+        ['Switches', 'Anchor Penta', 'Gold Metal Or Anchor Roma', 'Legrand or Philips Or Havells', 'Legrand or Philips Or Havells']
+      ],
+      flooring: [
+        ['Living Dinning Flooring', 'Tiles up to Rs.40/sqft', 'Tiles up to Rs.85/sqft', 'Tiles up to Rs.120/sqft (Granite / Indian Marble Floor Opt.)', 'Italian Marble Floor up to Rs.300/-'],
+        ['Rooms Kitchen Flooring', 'Tiles up to Rs.40/sqft', 'Tiles up to Rs.85/sqft', 'Tiles up to Rs.120/sqft (Granite / Indian Marble Floor Opt.)', 'Italian Marble Floor up to Rs.300/-'],
+        ['Balcony Open Area Flooring', 'Tiles up to Rs.40/sqft', 'Tiles up to Rs.85/sqft', 'Tiles up to Rs.80/sqft', 'Granite up to Rs.120/sqft'],
+        ['Staircase Flooring', 'Sadarahalli up to Rs.70/sqft', 'Sadarahalli up to Rs.90/sqft', 'Granite or Marble up to Rs.110/sqft', 'Granite up to Rs.130/sqft'],
+        ['Parking Tiles', 'Anti-Skid tiles up to Rs.35/sqft', 'Anti-Skid tiles up to Rs.45/sqft', 'Anti-Skid tiles up to Rs.55/sqft', 'Anti-Skid tiles up to Rs.65/sqft'],
+        ['Ceramic Wall Tiles Height', '4 feet', '5 feet', '6 feet', '7 feet']
+      ],
+      inclusive: [
+        ['Overhead Tank', '1000 Ltr Sintex (2 Num)', '1500 Ltr Sintex (2 Num)', '2000 Ltr Sintex (2 Num)', '2000 Ltr Sintex (2 Num)'],
+        ['Under Ground Sump', '6000 Ltr (RCC)', '7500 Ltr (RCC)', '10000 Ltr (RCC)', '10000 Ltr (RCC)'],
+        ['Staircase', 'SS Railing', 'SS Railing', 'SS Railing with Glass', 'SS Railing with Glass'],
+        ['Parapet Wall', '3.6 High', '3.6 High', '3.6 High', '3.6 High'],
+        ['False Ceiling', 'X', 'X', 'Standard in Living, Dining & 2 Bedrooms', 'Parking, Living, hall Dining& Bedrooms']
+      ],
+      home: [
+        ['Touch sensor boards', 'NIL', 'NIL', 'NIL', '5For Living and bedrooms Total No. of Points: XXX'],
+        ['Camera', 'NIL', 'NIL', 'CCTV Outdoor (4 Cameras)', 'CCTV Outdoor (4 Cameras)']
+
+      ],
+      sustainability: [
+        ['Rainwater Harvesting Pit', '✓', '✓', '✓', '✓']
+
+      ],
+      exclusive: [
+        ['Compound Wall with MS Gate', 'Extra, as per Plot Size', 'Extra, as per Plot Size', 'Extra, as per Plot Size', 'Extra, as per Plot Size'],
+        ['Municipal Plan, Electricity Board Connections & Water Connection Charges', 'Applicable at Actuals', 'Applicable at Actuals', 'Applicable at Actuals', 'Applicable at Actuals'],
+        ['Extra Sump Capacity', 'As per Market Rates/sqft', 'As per Market Rates/sqft', 'As per Market Rates/sqft', 'As per Market Rates/sqft']
+      ]
+    };
+
+    const pricingBody = document.getElementById('pricingBody');
+    const featureItems = document.querySelectorAll('.feature-item');
+
+    function renderRows(feature) {
+      pricingBody.innerHTML = pricingData[feature].map(row => `
+      <tr>
+        ${row.map(cell => `<td>${cell}</td>`).join('')}
+      </tr>
+    `).join('');
+    }
+
+    featureItems.forEach(item => {
+      item.addEventListener('click', () => {
+        featureItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        const feature = item.getAttribute('data-feature');
+        renderRows(feature);
+      });
+    });
+
+
+    renderRows('design');
+  </script> -->
+  <!-- ---------------------------------------------------------------------------------------- -->
+
+  <!-- <div class="pricing-toggle-container mb-5" data-aos="zoom-in" data-aos-delay="150">
+          <div class="pricing-toggle d-inline-flex align-items-center gap-3 px-3 py-2 rounded-pill">
+            <span class="monthly active">Monthly</span>
+            <label class="switch m-0">
+              <input type="checkbox" aria-label="Toggle pricing">
+              <span class="slider"></span>
+            </label>
+            <span class="yearly">Yearly</span>
+          </div>
+          <p class="hint mt-3 mb-0 small">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+        </div> -->
+
+
+  <!-- <div class="container text-center">
+    <h2 class="text-center fw-bold pb-3">COMPARE PACKAGE</h2>
+    <div class="form-check form-switch d-inline-flex align-items-center gap-2 Medium-switch">
+      <input class="form-check-input custom-switch red" type="checkbox" role="switch" id="toggleComparisonSection"
+        style="height: 52px;width: 152px;">
+      <label class="form-check-label fw-semibold" for="toggleComparisonSection"></label>
+    </div>
+  </div> -->
+
+  <!-- Comparison Section Wrapper -->
+  <!-- <div id="packageComparisonSection" class="d-none">
+
+
+    <div class="container pt-5">
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-5">
+          <select id="leftPackageSelect" class="form-select rounded-0 bg-black text-white">
+            <option value="basic">Basic Package</option>
+            <option value="premium">Premium Package</option>
+            <option value="professional">Professional Package</option>
+            <option value="royale">Royale Package</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <select id="rightPackageSelect" class="form-select rounded-0 bg-black text-white">
+            <option value="basic">Basic Package</option>
+            <option value="premium">Premium Package</option>
+            <option value="professional">Professional Package</option>
+            <option value="royale">Royale Package</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="container pb-5 d-flex justify-content-center rounded-0">
+      <div class="accordion col-lg-9 rounded-0" id="comparisonAccordion">
+
+
+        <div class="accordion-item rounded-0">
+          <h2 class="accordion-header" id="heading1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1"
+              aria-expanded="true">
+              Design & Drawing
+            </button>
+          </h2>
+          <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#comparisonAccordion">
+            <div class="accordion-body p-0">
+              <div class="row g-0">
+                <div class="col-md-6 comparison-col" id="left-design"></div>
+                <div class="col-md-6 comparison-col" id="right-design"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="heading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collapse2">
+              Structure
+            </button>
+          </h2>
+          <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#comparisonAccordion">
+            <div class="accordion-body p-0">
+              <div class="row g-0">
+                <div class="col-md-6 comparison-col" id="left-structure"></div>
+                <div class="col-md-6 comparison-col" id="right-structure"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="heading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collapse3">
+              Kitchen
+            </button>
+          </h2>
+          <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#comparisonAccordion">
+            <div class="accordion-body p-0">
+              <div class="row g-0">
+                <div class="col-md-6 comparison-col" id="left-kitchen"></div>
+                <div class="col-md-6 comparison-col" id="right-kitchen"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="extra-accordion-items"></div>
+
+      </div>
+    </div>
+  </div> -->
+
+  <script>
+    // Toggle Switch Logic
+    const toggleSwitch = document.getElementById('toggleComparisonSection');
+    const comparisonSection = document.getElementById('packageComparisonSection');
+
+    toggleSwitch.addEventListener('change', function () {
+      if (this.checked) {
+        comparisonSection.classList.remove('d-none');
+      } else {
+        comparisonSection.classList.add('d-none');
+      }
+    });
+
+    // Accordion Sections and Data
+    const sections = [
+      'design', 'structure', 'kitchen', 'bathroom', 'doors', 'painting', 'electrical',
+      'flooring', 'inclusive', 'automation', 'sustainability', 'exclusive'
+    ];
+
+    const sectionTitles = {
+      bathroom: 'Bathroom',
+      doors: 'Doors & Windows',
+      painting: 'Painting',
+      electrical: 'Electrical',
+      flooring: 'Flooring',
+      inclusive: 'Other Inclusive',
+      automation: 'Home Automation',
+      sustainability: 'Sustainability',
+      exclusive: 'Other Exclusive or Additional Charges'
+    };
+
+    const packageData = {
+      basic: {
+        title: "Basic Package",
+        price: "₹1,850/sq.ft",
+        design: ["2D Floor Plan", "2D Furniture Plan", "Basic Structural Design"],
+        structure: ["Brick Walls", "Basic RCC Framing", "Standard Foundation"],
+        kitchen: ["Basic Granite Counter", "1 Sink", "Standard Tiles"],
+        bathroom: ["Standard CP fittings", "Basic Tiles", "1 Wash Basin"],
+        doors: ["Main Door - Teak", "Internal - Flush Doors"],
+        painting: ["Interior - Plastic Emulsion", "Exterior - Cement Paint"],
+        electrical: ["Standard Wiring", "Basic Switches", "1 Fan per Room"],
+        flooring: ["Ceramic Tiles", "Vitrified in Living"],
+        inclusive: ["Site Supervision", "Basic Drawings"],
+        automation: ["Not Included"],
+        sustainability: ["Rainwater Provision"],
+        exclusive: ["Extra for Custom Designs"]
+      },
+      premium: {
+        title: "Premium Package",
+        price: "₹2,250/sq.ft",
+        design: ["2D + 3D Floor Plan", "Furniture Layout", "Structural + Interior Drawings"],
+        structure: ["AAC Blocks", "Premium RCC Framing", "Pile Foundation"],
+        kitchen: ["Granite Counter", "2 Sinks", "Premium Tiles"],
+        bathroom: ["Jaquar CP fittings", "Premium Tiles", "Wash Basin + Vanity"],
+        doors: ["Main Door - Solid Teak", "Internal - Laminated Flush"],
+        painting: ["Interior - Premium Emulsion", "Exterior - Weather Shield"],
+        electrical: ["Premium Wiring", "Modular Switches", "Concealed Lighting"],
+        flooring: ["Vitrified Tiles", "Wooden Flooring in Bedrooms"],
+        inclusive: ["Site Supervision", "Architect Visits", "Detailed Drawings"],
+        automation: ["Basic Home Automation"],
+        sustainability: ["Rainwater + Solar Provision"],
+        exclusive: ["Extra for Luxury Interiors"]
+      },
+      professional: {
+        title: "Professional Package",
+        price: "₹2,750/sq.ft",
+        design: ["3D Floor Plan", "Detailed BOQ", "Vastu Compliance"],
+        structure: ["RCC Walls", "Advanced Framing", "Deep Foundation"],
+        kitchen: ["Quartz Counter", "2 Sinks", "Designer Tiles"],
+        bathroom: ["Premium Fittings", "Anti-skid Tiles", "Luxury Wash Basin"],
+        doors: ["Designer Teak Main Door", "Laminated Premium Doors"],
+        painting: ["Luxury Interior Emulsion", "Exterior Weather Coat"],
+        electrical: ["Smart Wiring", "Designer Switches", "Lighting Automation"],
+        flooring: ["Italian Tiles", "Wooden in Bedrooms"],
+        inclusive: ["Architect + Interior Consultations", "Detailed Schedules"],
+        automation: ["Full Home Automation"],
+        sustainability: ["Solar + Rainwater + Smart Control"],
+        exclusive: ["Luxury Add-ons"]
+      },
+      royale: {
+        title: "Royale Package",
+        price: "₹3,250/sq.ft",
+        design: ["Luxury 3D Plan", "Smart Home Integration", "360° Walkthrough"],
+        structure: ["Shear Walls", "Earthquake Resistant", "Pile Foundation"],
+        kitchen: ["Imported Marble", "3 Sinks", "Designer Interiors"],
+        bathroom: ["Luxury Imported Fittings", "Marble Tiles", "Premium Vanity"],
+        doors: ["Designer Carved Teak Doors", "Premium Laminated Interiors"],
+        painting: ["Luxury Interior Finish", "Silicone Exterior Coating"],
+        electrical: ["Smart System", "Voice Controlled Lighting", "Automation"],
+        flooring: ["Italian Marble", "Wooden + Marble Combo"],
+        inclusive: ["Architect, Interior & Landscape", "Luxury Detailing"],
+        automation: ["Full AI Based Home Automation"],
+        sustainability: ["Net-Zero Ready"],
+        exclusive: ["Ultra Luxury Add-ons"]
+      }
+    };
+
+    const leftSelect = document.getElementById("leftPackageSelect");
+    const rightSelect = document.getElementById("rightPackageSelect");
+
+    function updateSectionContent(side, pkg, section) {
+      const target = document.getElementById(`${side}-${section}`);
+      target.innerHTML = `<ul>${packageData[pkg][section].map(item => `<li>${item}</li>`).join('')}</ul>`;
+    }
+
+    function updateAllSections(side, pkg) {
+      sections.forEach(section => updateSectionContent(side, pkg, section));
+    }
+
+    leftSelect.addEventListener("change", () => updateAllSections("left", leftSelect.value));
+    rightSelect.addEventListener("change", () => updateAllSections("right", rightSelect.value));
+
+    // Generate remaining accordion sections dynamically (after Kitchen)
+    const extraSections = sections.slice(3); // bathroom onwards
+    const container = document.getElementById('extra-accordion-items');
+    let index = 4;
+    extraSections.forEach(sec => {
+      const title = sectionTitles[sec];
+      container.insertAdjacentHTML('beforeend', `
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="heading${index}">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${index}">
+            ${title}
+          </button>
+        </h2>
+        <div id="collapse${index}" class="accordion-collapse collapse" data-bs-parent="#comparisonAccordion">
+          <div class="accordion-body p-0">
+            <div class="row g-0">
+              <div class="col-md-6 comparison-col" id="left-${sec}"></div>
+              <div class="col-md-6 comparison-col" id="right-${sec}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+      index++;
+    });
+
+    // Initialize Data for default selection
+    updateAllSections("left", leftSelect.value);
+    updateAllSections("right", rightSelect.value);
+  </script>
+  <!-- ------------------------------------------------------------------------------------ -->
+
+  <section class="mt-5 pb-5">
+    <div class="container box-center gap-2">
+      <div class="key-headline">Key Differences Between</div>
+
+      <div class="content">
+        <div class="box design col-lg-5">
+          <!-- <img src="./images/our-services-img-2.jpg" alt="Web Design"> -->
+          <h2>AY INFRA</h2>
+          <ul class="text-start">
+            <li>We handle everything from design to handover stress-free for you.</li>
+            <li>Spaces made to fit your lifestyle and taste.</li>
+            <li>Only branded, high-quality materials.</li>
+            <li>Experienced professionals deliver precise work.</li>
+            <li>Clear milestones and no hidden costs.</li>
+            <li>Projects finished on schedule.</li>
+            <li>Every step is planned and managed so your project flows effortlessly.</li>
+            <li>Approvals, financing, and guidance throughout the project.</li>
+            <!-- <li>Stage-wise payments linked to completed work easy for both you and us.</li>
+          <li>Our quality and workmanship are designed to stand the test of time, giving you confidence in your investment.</li> -->
+
+          </ul>
+        </div>
+
+        <!-- <div class="separator">&</div> -->
+
+        <div class="box development col-lg-5">
+          <!-- <img src="./images/our-services-img-2.jpg" alt="Web Development"> -->
+          <h2>Average Contractor</h2>
+          <ul class="text-start">
+            <li>You manage most of the work yourself.</li>
+            <li>Generic designs with little personalization.</li>
+            <li>Standard or low-quality materials.</li>
+            <li>Workmanship is inconsistent.</li>
+            <li>Confusing quotes, hidden charges possible.</li>
+            <li>Often delayed.</li>
+            <li>Multiple vendors, unclear steps, and mismanagement.</li>
+            <li>Minimal client support.</li>
+            <!-- <li>Full upfront payments or unclear payment <br>schedules.</li>
+          <li>Limited focus on durability; issues</li> -->
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- --------------------------------------------------------------- -->
+
+  <section class="bg-body-tertiary box-shadow pt-5 mt-5">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+
+        <div class="col-lg-4 text-center mb-4 mb-lg-0 position-relative">
+          <img src="./images/phone-img-1.png" alt="Phone" class="phone-img img-fluid active-img" id="phoneImage">
+          <img src="./images/cctv-img-1.png" alt="CCTV" class="phone-img img-fluid d-none" id="cctvImage">
+        </div>
+
+        <div class="col-lg-7 text-section">
+          <h2 class="fw-bold mb-3">Instant Updates at Your Fingertips</h2>
+          <p class="mb-4">
+            Get instant alerts and important notifications on WhatsApp.
+            Stay connected anytime, anywhere with real-time updates.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="feature-card h-100" onclick="showImage('phone', this)">
+                <div class="line"></div>
+                <h5>Stay Connected, Anytime!</h5>
+                <p class="m-0">Instant notifications on your phone.</p>
+                <p class="m-0">Hassle-free and secure updates.</p>
+                <p class="m-0">Quick communication, anytime.</p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-card h-100" onclick="showImage('cctv', this)">
+                <div class="line"></div>
+                <h5>Your Security, Just a Click Away</h5>
+                <p class="m-0">24/7 live monitoring access.</p>
+                <p class="m-0">Real-time alerts and updates.</p>
+                <p class="m-0">Secure and reliable streaming.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showImage(type, element) {
+      const phoneImg = document.getElementById('phoneImage');
+      const cctvImg = document.getElementById('cctvImage');
+      const cards = document.querySelectorAll('.feature-card');
+
+      // Reset all cards
+      cards.forEach(card => card.classList.remove('active'));
+
+      // Highlight clicked card
+      element.classList.add('active');
+
+      // Switch images
+      if (type === 'phone') {
+        phoneImg.classList.remove('d-none');
+        phoneImg.classList.add('fade-in');
+        cctvImg.classList.add('d-none');
+      } else {
+        cctvImg.classList.remove('d-none');
+        cctvImg.classList.add('fade-in');
+        phoneImg.classList.add('d-none');
+      }
+    }
+  </script>
+  <!-- --------------------------------------------------------------------------- -->
+
+  <section class="pricing-header mt-5" data-aos="zoom-in-right">
+    <div class="bg-text-outline">OPERATE</div>
+    <h2 class="main-title">How It Works</h2>
+  </section>
+
+  <div class="container pb-5">
+    <!-- Circle Step Strip How It Works -->
+    <div class="steps-strip mb-2">
+      <div class="step-circle active" data-index="1"><span>1</span></div>
+      <div class="step-line"></div>
+      <div class="step-circle" data-index="2"><span>2</span></div>
+      <div class="step-line"></div>
+      <div class="step-circle" data-index="3"><span>3</span></div>
+      <div class="step-line"></div>
+      <div class="step-circle" data-index="4"><span>4</span></div>
+      <div class="step-line"></div>
+      <div class="step-circle" data-index="5"><span>5</span></div>
+      <div class="step-line"></div>
+      <div class="step-circle" data-index="6"><span>6</span></div>
+    </div>
+
+    <!-- Step Titles -->
+    <div class="d-flex justify-content-around align-items-center flex-wrap mt-3 text-center">
+      <p>Free Consultation</p>
+      <p>Expert Guidance</p>
+      <p>Approve Design & <br>Quotation</p>
+      <p>We Execute It</p>
+      <p>Track Your Progress</p>
+      <p>Handover & <br>Move-In</p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="clip-content row g-4 active" id="content-1">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/Free-Consultation.png" alt="Image 1">
+          <h4 class="pt-2">Free Consultation</h4>
+          <p class="p-0 m-0">We study your site, space needs, and budget to create a clear project roadmap.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-content row" id="content-2">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/Expert-Guidence.png" alt="Image 2">
+          <h4 class="pt-2">Expert Guidance</h4>
+          <p class="p-0 m-0">Our architects and engineers guide you on design, structure, materials, and cost
+            efficiency.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-content row" id="content-3">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/Approve-Design-&-Quotation.png" alt="Image 3">
+          <h4 class="pt-2">Approve Design & Quotation</h4>
+          <p class="p-0 m-0">You approve the 2D/3D design and get a fixed transparent quote — no hidden costs, no
+            surprises.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-content row" id="content-4">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/Execute-it.png" alt="Image 4">
+          <h4 class="pt-2">We Execute It</h4>
+          <p class="p-0 m-0">From excavation to finishing, our team manages construction, quality control, and
+            supervision.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-content row" id="content-5">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/Track-your-progress.png" alt="Image 5">
+          <h4 class="pt-2">Track Your Progress</h4>
+          <p class="p-0 m-0">Monitor real-time site updates, stage reports, and photos through digital tracking.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="clip-content row" id="content-6">
+      <div class="d-flex justify-content-center align-items-center text-center flex-column">
+        <div class="col-md-5">
+          <img src="./images/how-works-img-6.png" alt="Image 6">
+          <h4 class="pt-2">Handover & Move-In</h4>
+          <p class="p-0 m-0">Your dream project is ready — beautifully built and finished to perfection on time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const circles = document.querySelectorAll('.step-circle');
+    const contents = document.querySelectorAll('.clip-content');
+
+    circles.forEach(circle => {
+      circle.addEventListener('click', () => {
+        const index = circle.getAttribute('data-index');
+        circles.forEach(c => c.classList.remove('active'));
+        circle.classList.add('active');
+        contents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`content-${index}`).classList.add('active');
+      });
+    });
+  </script>
+  <!-- -------------------------------------------------------------------------- -->
+
+  <section class="mt-5 mb-5 bg-body-tertiary box-shadow">
+    <div class="container p-0">
+      <div class="row row-cols-lg-2 p-0 m-0">
+        <div class="d-flex justify-content-center align-items-center p-0 m-0">
+          <div>
+            <p class="fs-1 fw-bold">Refer a friend and get rewarded</p>
+            <p>Share the trust you have in AY Infra Builders & Developers with your friends and family. When someone you refer books a project or property with us, you receive exciting rewards as our way of saying thank you. It’s our simple way of rewarding loyalty and relationships built on trust.</p>
+            <p><button class="px-3 py-2 border-0 bg-black text-white rounded-5">Submit a referal</button></p>
+          </div>
+
+        </div>
+        <div class="p-0 m-0">
+          <img src="./images/referal-img-1.png" height="100%" width="100%">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------------- -->
+
+
+
+  <!-- <div class="container pb-5"> -->
+  <!-- <section class="pricing-header mt-5" data-aos="zoom-in-right">
+      <div class="bg-text-outline">Cost</div>
+      <h2 class="main-title">Budget</h2>
+    </section>
+
+    <div class="budget-card text-center p-0">
+      <div id="budgetAmount" class="budget-price">₹ 2589</div>
+      <h5 id="planName" class="fw-bold text-orange">Basic</h5>
+>
+      <div class="slider-container">
+        <input type="range" min="0" max="3" value="0" step="1" class="custom-slider" id="budgetSlider">
+
+        <div class="slider-markers">
+          <span style="background:  rgb(255, 196, 0);"></span>
+          <span style="background:rgb(252, 123, 2);"></span>
+          <span style="background: violet;"></span>
+          <span style="background:red;"></span>
+        </div>
+      </div>
+
+      <div class="slider-labels">
+        <span style="color: rgb(255, 196, 0);">Basic</span>
+        <span style="color: rgb(252, 123, 2);">Classic</span>
+        <span style="color: violet;">Premium</span>
+        <span style="color: red;">Royale</span>
+      </div>
+
+      <div class="row mt-5">
+        <div class="col-md-3 col-sm-6 d-flex">
+          <div class="plan-card text-center h-100 w-100">
+            <div class="line-1"></div>
+            <h5 class="mt-3">Basic</h5>
+            <p class="fs-5 fw-semibold p-0 m-0">₹ 3111</p>
+            <p class="">Minimum</p>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 d-flex">
+          <div class="plan-card text-center h-100 w-100">
+            <div class="line-1"></div>
+            <h5 class="mt-3">Classic</h5>
+            <p class="fs-5 fw-semibold p-0 m-0">₹ 3111</p>
+            <p>Strong Start</p>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 d-flex">
+          <div class="plan-card text-center h-100 w-100">
+            <div class="line-1"></div>
+            <h5 class="mt-3">Premium</h5>
+            <p class="fs-5 fw-semibold p-0 m-0">₹ 3999</p>
+            <p>Most Valued</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 d-flex">
+          <div class="plan-card text-center h-100 w-100">
+            <div class="line-1"></div>
+            <h5 class="mt-3">Royale</h5>
+            <p class="fs-5 fw-semibold p-0 m-0">₹ 4999</p>
+            <p>Perfect</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+
+  <!-- <div class="text-center mt-4">
+       
+    <h5 id="planName" class="fw-bold text-orange">Selected Package: Basic</h5>
+     <div id="budgetAmount" class="budget-price">₹ 2589</div>
+  </div> -->
+
+  <!-- <div class="text-center mt-5">
+      <button class="px-3 py-2 border-0 bg-red-color text-white rounded-3 fw-semibold" onclick="btnOnClick()"
+        data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+        Start Your Construction
+      </button>
+    </div> -->
+
+
+  <!-- </div> -->
+
+  <script>
+    const slider = document.getElementById("budgetSlider");
+    const budgetAmount = document.getElementById("budgetAmount");
+    const planName = document.getElementById("planName");
+
+    const plans = [
+      { name: "Basic", price: "₹ 2589", color: "rgb(255, 196, 0)" },
+      { name: "Classic", price: "₹ 3111", color: "rgb(252, 123, 2)" },
+      { name: "Premium", price: "₹ 3999", color: "violet" },
+      { name: "Royale", price: "₹ 4999", color: "red" }
+    ];
+
+    slider.addEventListener("input", function () {
+      const plan = plans[this.value];
+      budgetAmount.textContent = plan.price;
+      planName.textContent = plan.name;
+      planName.style.color = plan.color;
+    });
+  </script>
+
+
+
+  <script>
+    function btnOnClick() {
+      // alert("hii")
+    }
+  </script>
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered rounded-0">
+      <div class="modal-content p-3 rounded-0">
+        <div class="d-flex justify-content-between mx-3 my-2">
+          <h1 class="modal-title fs-5 text-center" id="staticBackdropLabel">Book FREE Appointment</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="d-flex justify-content-between">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Your Email" required>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <div class="mb-3">
+                <input type="phone-no" class="form-control" placeholder="Phone Number" required>
+              </div>
+              <div class="mb-3">
+                <input type="city" class="form-control" placeholder="City" required>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Plot Area">
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Pinth Area">
+              </div>
+            </div>
+
+          </form>
+        </div>
+        <div class="mb-3">
+          <div class="text-center">
+            <button type="submit"
+              class="px-4 py-2 border-0 bg-red-color text-white rounded-3 fw-semibold">Submit</button>
+          </div>
+          <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Understood</button> -->
+        </div>
+        <div class="border-top pt-2">
+          <h5 class="text-red-color text-center">Our experts will get back to you</h5>
+          <!-- <div class="text-center">
+              <button type="submit" class="px-4 py-2 border-0 bg-red-color text-white rounded-3 fw-semibold">Submit</button>
+            </div> -->
+          <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Understood</button> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------------------------- -->
+
+  <!-- <section class="projects-section py-5 bg-body-tertiary">
+    <div class="container-fluid">
+      <div class="row mb-5">
+        <div class="pricing-project-header text-center" data-aos="fade-up">
+          <div class="bg-project-text-outline">PROJECTS</div>
+          <h2 class="main-project-title">PROJECTS</h2>
+        </div>
+
+      </div>
+
+      <div class="swiper projectSwiper">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <div class="project-card">
+              <img src="./images/building-img-1.jpg" alt="Project 1" class="project-img">
+              <div class="project-info">
+                <h6>Urban Residential</h6>
+                <p>Delivered in just 6 months with modern design.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="project-card">
+              <img src="./images/building-img-2.jpg" alt="Project 2" class="project-img">
+              <div class="project-info">
+                <h6>Commercial Tower</h6>
+                <p>Smart interiors in metro city skyline.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="project-card">
+              <img src="./images/building-img-3.jpg" alt="Project 3" class="project-img">
+              <div class="project-info">
+                <h6>Modern Villa</h6>
+                <p>Green roofing and solar integration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="project-card">
+              <img src="./images/building-img-4.jpg" alt="Project 4" class="project-img">
+              <div class="project-info">
+                <h6>Innovation Hub</h6>
+                <p>Office space with cutting-edge features.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="project-card">
+              <img src="./images/building-img-5.jpg" alt="Project 5" class="project-img">
+              <div class="project-info">
+                <h6>Smart Plaza</h6>
+                <p>Retail plaza with rooftop gardens.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const swiper = new Swiper(".projectSwiper", {
+        slidesPerView: 4,
+        spaceBetween: 20,
+        loop: true,
+        speed: 2500,
+        autoplay: {
+          delay: 0,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+        freeMode: {
+          enabled: true,
+          momentum: false,
+        },
+        breakpoints: {
+          0: {
+            slidesPerView: 1.2,
+          },
+          576: {
+            slidesPerView: 2,
+          },
+          768: {
+            slidesPerView: 3,
+          },
+          992: {
+            slidesPerView: 4,
+          },
+        },
+      });
+    });
+
+  </script> -->
+
+  <!-- ------------------------------------------------------------------------------ -->
+
+  <section class="media-section m-0 py-5">
+    <div class="container p-0">
+      <div class="row g-0 d-flex justify-content-center align-items-center">
+
+        <!-- ✅ Left Side Swiper (Images) -->
+        <!-- <div class="col-lg-5 d-flex">
+          <div class="swiper left-swiper w-100">
+            <div class="swiper-wrapper">
+
+              <div class="swiper-slide">
+                <img src="./images/brick-img.png" alt="Left 1" class="media-img">
+              </div>
+
+              <div class="swiper-slide">
+                <img src="./images/brick-img.png" alt="Left 2" class="media-img">
+              </div>
+
+              <div class="swiper-slide">
+                <img src="./images/brick-img.png" alt="Left 3" class="media-img">
+              </div>
+
+            </div>
+          </div>
+        </div> -->
+
+        <!-- ✅ Right Side Swiper (Content) -->
+        <div class="col-lg-9">
+          <div class="pb-4">
+            <img src="./images/media-articles-img-1.png" height="100%" width="100%">
+          </div>
+          <div class="swiper right-swiper w-100">
+            <div class="swiper-wrapper">
+
+              <!-- Right Slide 1 -->
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">1</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">How to Choose the Right Contractor for Your Dream Home</h5>
+                        <p>Choosing the wrong contractor can cause delays, poor quality, and cost overruns.
+                          Make sure they provide clear timelines, transparent pricing, and written agreements.
+                          A trustworthy contractor will handle permits, materials, labour, and supervision
+                          professionally.
+                          Picking the right builder ensures your home is built on time, on budget, and with quality.
+                        </p>
+                      </div>
+                      <!-- <div class="step-icon">
+                        <i class="bi bi-search"></i>
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">2</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">Common Mistakes People Make When Building a Home</h5>
+                        <p>Skipping soil tests, ignoring proper plans, hiring cheap labour, and rushing approvals are
+                          common mistakes.
+                          Choosing low-quality materials leads to cracks and structural issues.
+                          Not having a professional site supervisor delays work and increases mistakes.
+                          Poor budgeting or ignoring hidden costs creates financial stress.
+                          Avoiding these mistakes ensures a smooth, safe, and cost-effective construction process.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">3</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">Benefits of Hiring a Builder Who Handles Everything End-to-End</h5>
+                        <p>End-to-end builders manage land approvals, design, material procurement, construction, and
+                          finishing.
+                          You don’t need to hire multiple vendors or supervise daily work yourself.
+                          This approach reduces mistakes, delays, and hidden costs.
+                          Clients save time, money, and stress by relying on one trusted expert.
+                          It ensures high-quality construction delivered efficiently from start to finish.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">4</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">How a Good Floor Plan Saves Lakhs</h5>
+                        <p>A well-planned floor layout maximizes usable space and reduces material waste.
+                          Proper design ensures better ventilation, natural light, and comfortable living.
+                          It avoids expensive future modifications and ensures efficient workflow.
+                          Good floor plans increase property value and resale potential.
+                          Professional builders optimize space, aesthetics, and functionality to save money and enhance
+                          living quality.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">5</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">Why Site Supervision Is the Heart of Quality Construction</h5>
+                        <p>Daily site supervision ensures materials are used correctly and workmanship is top quality.
+                          It prevents mistakes like misalignment, uneven plaster, or structural errors.
+                          Builders can immediately correct any issues before they escalate.
+                          Regular updates keep clients informed and confident about progress.
+                          Strong site supervision guarantees a safe, durable, and high-quality home.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">6</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">The Importance of Soil Testing Before Construction</h5>
+                        <p>Soil testing determines the load-bearing capacity and type of foundation required.
+                          Skipping it can lead to cracks, settlement, or structural failure.
+                          Professional builders always conduct soil tests before designing the foundation.
+                          It ensures your home’s safety, stability, and long-term durability.
+                          Investing in soil testing upfront prevents costly structural problems later.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">7</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">How to Choose Materials That Last for Decades</h5>
+                        <p>Cheap or low-quality materials look good initially but fail quickly.
+                          Professional builders select cement, steel, bricks, and finishes that meet quality standards.
+                          Durable materials reduce maintenance costs and increase property longevity.
+                          Branded, tested, and certified products ensure safety and strength.
+                          Choosing the right materials upfront saves money and ensures a strong, long-lasting home.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">8</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">Why Good Ventilation and Natural Light Increase Property Value</h5>
+                        <p>Well-ventilated homes reduce humidity, mold, and health issues.
+                          Natural light lowers electricity bills and creates a pleasant living environment.
+                          Professional builders plan window placement, ducts, and orientation for optimal airflow.
+                          Proper design improves comfort, aesthetics, and energy efficiency.
+                          Homes with ventilation and light are healthier, more desirable, and have higher resale value.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">9</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">How to Calculate Construction Timeline Like a Pro</h5>
+                        <p>Construction has phases: excavation, foundation, structure, walls, plaster, electrical,
+                          plumbing, and finishing.
+                          Each stage has a realistic timeline based on size, labour, and approvals.
+                          Delays usually occur due to poor planning or material shortage.
+                          Professional builders schedule, monitor, and communicate progress regularly.
+                          Accurate timelines help clients plan finances, avoid frustration, and ensure timely
+                          completion.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="right-slide-content pb-0">
+                  <div class="step-wrapper">
+                    <div class="step-bg">10</div>
+                    <div class="step-box">
+                      <div>
+                        <h5 class="pb-2">Why Most Homes Feel Smaller Than Their Plan Shows</h5>
+                        <p>Space optimization is more important than square footage.
+                          Bad circulation wastes 15–25% of space without clients noticing.
+                          Smart planning focuses on light, ventilation, and privacy flow.
+                          Correct placement of kitchen, bedrooms, and ducts increases usability.
+
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    new Swiper('.right-swiper', {
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      speed: 800,
+      effect: "slide",
+    });
+  </script>
+  <!-- ------------------------------------------------------------------------------- -->
+
+  <section class="partners-section py-5 m-0 box-shadow">
+    <div class="container p-0">
+      <div class="row d-flex align-items-center pb-4 m-0">
+
+        <div class="col-lg-6 mb-lg-0">
+          <h5 class="text-red-color fw-bold">OUR PARTNERS</h5>
+          <h2 class="partners-title mb-3">Brands & companies we worked with.</h2>
+        </div>
+
+        <div class="col-lg-6 m-0 p-0">
+          <p class="text-muted">
+            The Manufacturing Company has collaborated with renowned brands and companies,
+            delivering exceptional products and solutions tailored to their unique requirements.
+          </p>
+        </div>
+      </div>
+      <div class="swiper partners-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="./images/brand-1.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-2.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-3.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-4.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-5.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-6.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-7.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-8.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-9.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-10.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-11.png"></div>
+          <div class="swiper-slide"><img src="./images/brand-12.png"></div>
+           <div class="swiper-slide"><img src="./images/brand-13.png"></div>
+            <!-- <div class="swiper-slide"><img src="./images/brand-14.jpg"></div> -->
+             <div class="swiper-slide"><img src="./images/brand-15.jpg"></div>
+              <div class="swiper-slide"><img src="./images/brand-16.jpg"></div>
+               <!-- <div class="swiper-slide"><img src="./images/brand-17.jpg"></div> -->
+                <div class="swiper-slide"><img src="./images/brand-18.jpg"></div>
+                 <div class="swiper-slide"><img src="./images/brand-19.jpg"></div>
+                   <div class="swiper-slide"><img src="./images/brand-20.jpg"></div>
+                 
+        </div>
+      </div>
+  </section>
+
+  <script>
+    new Swiper(".partners-swiper", {
+      slidesPerView: 5,
+      spaceBetween: 20,
+      loop: true,
+      speed: 4000,
+      autoplay: { delay: 0, disableOnInteraction: false },
+      allowTouchMove: false
+    });
+  </script>
+
+  <!-- ---------------------------------------------------------------------- -->
+
+  <section class="pricing-header mt-5" data-aos="zoom-in-right">
+    <div class="bg-text-outline">OFFICE</div>
+    <h2 class="main-title">Explore Spaces</h2>
+  </section>
+
+
+  <div class="container pb-5">
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-4 col-sm-6">
+        <div class="custom-card">
+          <img src="./images/img-5.jpeg" height="100%" alt="Image1">
+          <div class="card-body m-0">
+            <p class="fw-semibold fs-5 p-0 m-0">Meeting Room</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-sm-6">
+        <div class="custom-card">
+          <img src="./images/img-6.jpeg" height="100%" alt="Image2">
+          <div class="card-body m-0">
+            <p class="fw-semibold fs-5 p-0 m-0">Cabin</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-sm-6">
+        <div class="custom-card">
+          <img src="./images/img-9.jpeg" height="100%" alt="Image3">
+          <div class="card-body m-0">
+            <p class="fw-semibold fs-5 p-0 m-0">Waiting Room</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- ------------------------------------------------------------------------------------ -->
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4 text-red-color">FAQs</h2>
+      <div class="row row-cols-lg-2">
+
+        <div class="accordion m-0 p-0" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingOne">
+              <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                1. How does the turnkey process work?
+              </button>
+            </h2>
+            <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                From your first meeting to the final handover, we manage everything — design, approvals, construction,
+                milestone payments, and guidance — so you can enjoy a stress-free, worry-free journey.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingTwo">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                2. How do payments work?
+              </button>
+            </h2>
+            <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We make payments simple and stress-free. You pay in stages linked to completed milestones, so you always
+                know your money is safe and see progress before making the next payment.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingThree">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                3. Can I customize my design?
+              </button>
+            </h2>
+            <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Absolutely! Every project is designed around your lifestyle, preferences, and dreams, giving you a
+                modern, functional space that truly feels like home.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingFour">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                4. How do you ensure quality?
+              </button>
+            </h2>
+            <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We use premium branded materials, skilled craftsmanship, and modern construction methods to deliver
+                durable, high-quality results you can trust.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingFive">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
+                5. Do you handle approvals and permits?
+              </button>
+            </h2>
+            <div id="faqCollapseFive" class="accordion-collapse collapse" aria-labelledby="faqHeadingFive"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes! We take care of all permissions, legal requirements, and approvals, making the entire process
+                smooth and hassle-free for you.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingSix">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
+                6. How can I track progress?
+              </button>
+            </h2>
+            <div id="faqCollapseSix" class="accordion-collapse collapse" aria-labelledby="faqHeadingSix"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Stay connected at all times. With digital progress updates, you can monitor your project in real-time
+                and feel confident every step of the way.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingSeven">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseSeven" aria-expanded="false" aria-controls="faqCollapseSeven">
+                7. What if I need financing support?
+              </button>
+            </h2>
+            <div id="faqCollapseSeven" class="accordion-collapse collapse" aria-labelledby="faqHeadingSeven"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We provide loan guidance to help you secure the right financing, keeping your project on track without
+                unnecessary stress.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingEight">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseEight" aria-expanded="false" aria-controls="faqCollapseEight">
+                8. How long will my project take?
+              </button>
+            </h2>
+            <div id="faqCollapseEight" class="accordion-collapse collapse" aria-labelledby="faqHeadingEight"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We strictly adhere to schedules. Your project is delivered on time, as promised, so you can plan your
+                life around it without surprises.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingNine">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseNine" aria-expanded="false" aria-controls="faqCollapseNine">
+                9. How does A Y Infra handle payments and execution?
+              </button>
+            </h2>
+            <div id="faqCollapseNine" class="accordion-collapse collapse" aria-labelledby="faqHeadingNine"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Every step of your project is carefully managed. Payments are tied to milestones, and our team ensures
+                smooth execution, giving you peace of mind and complete transparency.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faqHeadingTen">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseTen" aria-expanded="false" aria-controls="faqCollapseTen">
+                10. Will my investment last?
+            </h2>
+            <div id="faqCollapseTen" class="accordion-collapse collapse" aria-labelledby="faqHeadingTen"
+              data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. With durable construction, quality materials, and precise execution, your space is built to stand
+                the test of time, making your investment truly worthwhile.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="m-0 p-0">
+          <img src="./images/faq-img-1.jpg" width="100%" height="100%" data-aos="zoom-in-left" data-aos-duration="1000">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------------------------------------------------  -->
+
+  <!-- <section class="py-5 bg-light my-5">
+    <h2 class="text-center mb-5 fw-bold" data-aos="fade-up">Our Customer Reviews</h2>
+    <div class="container pt-3">
+
+      <div class="testimonial-container" id="testimonialWrapper">
+
+        <div class="card testimonial-card left">
+          <div class="image-wrapper">
+            <img src="./images/test-img-1.png" alt="">
+          </div>
+          <div class="card-body">
+            <h5 class="fw-bold">Excellent Work!</h5>
+            <p class="text-muted">“I needed a few small repairs done around the house, and [Your Company Name] was
+              fantastic!”</p>
+            <div class="d-flex align-items-center justify-content-center mt-3">
+              <div>
+                <h6 class="mb-0">John Daver</h6>
+                <div class="text-warning small">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial-card center">
+          <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="">
+          </div>
+          <div class="card-body">
+            <h5 class="fw-bold">Excellent Work!</h5>
+            <p class="text-muted">“The team was knowledgeable, courteous, and completed the job on time and within
+              budget.”</p>
+            <div class="d-flex align-items-center justify-content-center mt-3">
+              <div>
+                <h6 class="mb-0">John Daver</h6>
+                <div class="text-warning small">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial-card right">
+          <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=800&q=80"
+              alt="">
+          </div>
+          <div class="card-body">
+            <h5 class="fw-bold">Excellent Work!</h5>
+            <p class="text-muted">“Every time, they've done a fantastic job. It's great to have a handyman I can trust.”
+            </p>
+            <div class="d-flex align-items-center justify-content-center mt-3">
+              <div>
+                <h6 class="mb-0">John Daver</h6>
+                <div class="text-warning small">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="carousel-controls-wrapper mt-4">
+        <button id="prevBtn" class="btn btn-light rounded-circle shadow"><i class="bi bi-arrow-left"></i></button>
+        <button id="nextBtn" class="btn btn-light rounded-circle shadow"><i class="bi bi-arrow-right"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const wrapper = document.getElementById('testimonialWrapper');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    prevBtn.addEventListener('click', () => rotate('left'));
+    nextBtn.addEventListener('click', () => rotate('right'));
+
+    function rotate(direction) {
+      const cards = Array.from(wrapper.children);
+      if (direction === 'left') {
+        const first = cards.shift();
+        wrapper.appendChild(first);
+      } else {
+        const last = cards.pop();
+        wrapper.insertBefore(last, cards[0]);
+      }
+      updateCenterCard();
+    }
+
+    function updateCenterCard() {
+      const cards = Array.from(wrapper.children);
+      cards.forEach(card => card.classList.remove('center'));
+      if (cards.length >= 3) {
+        cards[1].classList.add('center');
+      } else if (cards.length === 2) {
+        cards[0].classList.add('center');
+      } else if (cards.length === 1) {
+        cards[0].classList.add('center');
+      }
+    }
+  </script> -->
+  <!-- ------------------------------------------------------------------------ -->
+
+  <!-- Fixed "Let's Talk" Button + Dropdown -->
+  <div class="fixed-contact dropdown">
+    <button class="px-2 py-1 text-white border-0 rounded-5" type="button" data-bs-toggle="dropdown"
+      aria-expanded="false" style="background-color: #54cf62;">
+      <i class="fa-brands fa-whatsapp fs-1"></i>
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-end dropdown-menu-form"
+      style="max-width: 250px; border: 5px solid black; border-radius: 25px;background-color: white;z-index: 999999; ">
+      <div>
+        <form>
+
+          <div style="width: 60px; height: 15px; background-color: black; margin: 5px auto; border-radius:10px">
+          </div>
+
+          <div style="padding: 10px;">
+
+            <div class="mb-2">
+              <label for="name" class="form-label mb-1">Name</label>
+              <input type="text" class="form-control form-control-sm" id="name" placeholder="John Doe">
+            </div>
+
+            <div class="mb-2">
+              <label for="email" class="form-label mb-1">Email</label>
+              <input type="email" class="form-control form-control-sm" id="email" placeholder="john@example.com">
+            </div>
+
+            <div class="mb-2">
+              <label for="phone" class="form-label mb-1">Phone</label>
+              <input type="tel" class="form-control form-control-sm" id="phone" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="mb-3">
+              <label for="query" class="form-label mb-1">Query</label>
+              <textarea class="form-control form-control-sm" id="query" rows="2" placeholder="Your message"></textarea>
+            </div>
+
+            <button type="submit" class="py-2 border-0 rounded-2 bg-red-color text-white btn-sm w-100">Send</button>
+
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+  <!-- ---------------------------------------------------------------------------- -->
+
+  <!-- <section class="bg-body-tertiary">
+    <div class="container bg-body-tertiary my-5 py-5">
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="left-box">
+            <div class="swiper land-swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="./images/land-development-process.png"></div>
+                <div class="swiper-slide"><img src="./images/sustainable-land.png"></div>
+              </div>
+
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+
+            <div class="headline-box">✨ Modern Headline Goes Here</div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="right-box">
+            <div class="right-heading">Land Development Services</div>
+            <p class="right-text">Transforming Raw Land Into Ready-to-Build Spaces</p>
+            <p class="right-text">
+              Developing land is the foundation of every successful construction project. Our Land Development Services
+              ensure your property is fully prepared, structurally sound, and compliant with all regulatory requirements
+              before construction begins.
+            </p>
+            <p class="right-text">
+              We handle every stage of the process—from initial site assessment and planning to ground preparation and
+              infrastructure development. Our team evaluates soil conditions, topography, utilities, environmental
+              factors, and legal compliances to create a seamless plan for transforming your land into a
+              construction-ready asset.
+
+            <div class="text-end">
+              <button class="bg-red-color text-white border-0 px-4 py-2 btn-md rounded-2">Explore</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section> -->
+
+  <script>
+    new Swiper(".land-swiper", {
+      loop: true,
+      autoplay: { delay: 2500 },
+      pagination: { el: ".swiper-pagination" },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+    });
+  </script>
+
+  <!-- ------------------------------------------------------------------------------ -->
+
+  <!-- ✅ Footer -->
+  <footer class="pt-5 bg-body-secondary position-relative overflow-hidden">
+    <div class="container">
+      <div class="row gy-4">
+
+        <!-- Logo & About -->
+        <div class="col-lg-3 col-md-6">
+          <a class="navbar-brandp-0 m-0" href="./index.html">
+            <img src="./images/ay-main-logo.png" width="200px" class="img-fluid" alt="Logo" data-aos="zoom-in-right"
+              data-aos-duration="1000">
+          </a>
+          <div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.4371457619586!2d78.41863677382794!3d17.342685604094005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9735c7db0de5%3A0xb616e0dac58b3a20!2sAY%20INFRA%20BUILDERS%20AND%20DEVELOPERS%20-%20construction%20%2C%20real%20estate%20%2C%20interior%20design!5e0!3m2!1sen!2sin!4v1755769734994!5m2!1sen!2sin"
+              width="220" height="150" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-2 col-md-6">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./cost-estimator.html">Cost Estimator</a></li>
+            <li><a href="./about-us.html">About Us</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-3 col-md-6">
+          <h5>Contact Info</h5>
+          <p class="mb-1"><i class="fa fa-phone me-2 text-red-color"></i> +91 871 222 6311</p>
+          <p class="mb-1"><i class="fa fa-envelope me-2 text-red-color"></i> info@ayinfradevelopers.com</p>
+          <h5 class="mt-3">Office Address</h5>
+          <div class="d-flex">
+            <i class="fa fa-map-marker-alt me-2 text-red-color"></i>
+            <p>Pillar No-235, Inner Ring Rd, opposite Fish Building,<br>
+              Rajendra nagar, Hyderabad,<br>
+              Telangana, 500052</p>
+          </div>
+
+          <!-- <div class="social-icons mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div> -->
+        </div>
+
+        <!-- Subscribe & Image with Floating Icons -->
+        <div class="col-lg-3 col-md-6 position-relative">
+          <!-- <a href="./about-us.html" class="text-black">
+            <h5 class="ps-4">Join Our Team</h5>
+          </a> -->
+          <!-- <form class="d-flex subscribe-box mb-3">
+            <input type="email" class="form-control" placeholder="Email">
+            <button type="submit" class="btn"><i class="fa fa-paper-plane"></i></button>
+          </form> -->
+
+          <div class="footer-man-wrapper position-relative">
+            <img src="./images/footer-man-img.png" class="w-100 p-0 m-0" data-aos="zoom-in-left"
+              data-aos-duration="1000">
+
+            <!-- ✅ Floating Social Icons -->
+            <div class="footer-floating-icon icon-fb bg-black text-white">
+              <a><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-tw bg-black text-white">
+              <a><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-li bg-black text-white">
+              <a><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-floating-icon icon-ig bg-black text-white">
+              <a><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom mt-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>
+          <a href="#" class="me-3 text-decoration-none text-white">Privacy Policy</a>
+          <a href="#" class="me-3 text-decoration-none text-white">Terms</a>
+          <a href="#" class="text-decoration-none text-white">Support</a>
+        </div>
+        <p class="mb-0 mt-2 mt-md-0 text-white">© 2025 AY INFRA | All Rights Reserved</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ✅ Unique Popup Modal Form -->
+  <div class="modal fade custom-popup-form" id="uniquePopupForm" tabindex="-1" aria-hidden="true" data-bs-dismiss="modal">
+    <div class="modal-dialog modal-dialog-centered modal-lg"> <!-- made smaller -->
+      <div class="modal-content px-1 m-0 shadow-lg rounded-0 ">
+
+        <div class="modal-body p-0 m-0">
+          <div class="container">
+            <div class="popup-close" data-bs-dismiss="modal">&times;</div>
+            <!-- <div class="popup-close">&times;</div> -->
+            <div class="popup-box">
+
+
+              <div class="row g-4">
+
+                <!-- LEFT SIDE -->
+                <div class="col-lg-6 left-box-modal">
+
+                  <h2 class="fw-bold">Ready to Start Your Project?</h2>
+                  <p class="mt-3">
+                    Our team is here to bring your vision to life with expert planning and quality workmanship.
+                    Whether it’s residential, commercial, or renovation work, we provide reliable solutions tailored to
+                    your needs.
+
+                  </p>
+
+                  <p class="mt-4 pb-3">
+                    Let’s build something exceptional together — contact us today!
+                  </p>
+
+                  <!-- <div class="mt-4">
+                    <h6 class="fw-semibold">Want to talk with us?</h6>
+                    <p class="mt-2 mb-3">
+                        If you're working on something interesting, we’d love to hear from you.
+                    </p>
+                    <button class="btn btn-outline-dark">CONTACT US</button>
+                </div> -->
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-lg-6">
+                  <div class="right-box-modal">
+
+                    <h4 class="fw-bold mb-4">
+                      Contact Us Form
+                    </h4>
+
+                    <form>
+                      <input type="text" class="form-control mb-3" placeholder="Full Name">
+
+                      <input type="email" class="form-control mb-3" placeholder="Email">
+
+                      <input type="phone" class="form-control mb-3" placeholder="Phone">
+
+                      <select class="form-select mb-3">
+                        <option>Select your city</option>
+                        <option>Hyderabad</option>
+                        <option>Vijayawada</option>
+                        <option>Chennai</option>
+
+                      </select>
+
+                      <input type="text" class="form-control mb-2" placeholder="Query">
+
+                      <!-- <div class="error mb-3">
+                            Email must be a functional company email.
+                        </div> -->
+
+                      <button type="submit" class="py-2 border-0 rounded-2 bg-red-color text-white w-100">
+                        Submit
+                      </button>
+
+                      <!-- <p class="small text-muted mt-2">
+                            We don’t spam or share personal information.
+                        </p> -->
+                    </form>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+<script>
+  // Bootstrap modal instance
+  const popupForm = new bootstrap.Modal(document.getElementById('uniquePopupForm'));
+
+  // Show popup every 50 seconds (initial delay 50s)
+  setTimeout(() => {
+    popupForm.show();
+    setInterval(() => popupForm.show(), 50000);
+  }, 50000);
+
+  // Close when clicking CLOSE button
+  document.querySelector('.popup-close').addEventListener('click', () => {
+    popupForm.hide();
+  });
+
+  // Close when clicking outside modal content
+  document.getElementById('uniquePopupForm').addEventListener('click', function (event) {
+    if (event.target.classList.contains('modal')) {
+      popupForm.hide();
+    }
+  });
+</script>
+
+
+
+
+
+  <script>
+    AOS.init();
+  </script>
+
+
+
+</body>
+
+</html>
